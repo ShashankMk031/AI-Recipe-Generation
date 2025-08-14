@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recipe Generator - Powered by Gemini</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-utensils"></i> AI Recipe Generator</h1>
+                <p>Powered by Google Gemini - Create delicious recipes from your ingredients</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="recipe-form-container">
+                <form id="recipeForm" class="recipe-form">
+                    <div class="form-section">
+                        <h2><i class="fas fa-list"></i> Available Ingredients</h2>
+                        <div class="ingredients-input">
+                            <div class="input-group">
+                                <input type="text" id="ingredientInput" placeholder="Add an ingredient (e.g., chicken, rice, tomatoes)">
+                                <button type="button" id="addIngredient" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div id="ingredientsList" class="ingredients-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-heart"></i> Dietary Preferences</h2>
+                        <div class="preferences-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="vegetarian">
+                                <span class="checkmark"></span>
+                                Vegetarian
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="vegan">
+                                <span class="checkmark"></span>
+                                Vegan
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="gluten-free">
+                                <span class="checkmark"></span>
+                                Gluten-Free
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="dairy-free">
+                                <span class="checkmark"></span>
+                                Dairy-Free
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="low-carb">
+                                <span class="checkmark"></span>
+                                Low-Carb
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="keto">
+                                <span class="checkmark"></span>
+                                Keto
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-cog"></i> Recipe Settings</h2>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="cuisineType">Cuisine Type:</label>
+                                <select id="cuisineType" class="form-select">
+                                    <option value="any">Any Cuisine</option>
+                                    <option value="italian">Italian</option>
+                                    <option value="mexican">Mexican</option>
+                                    <option value="indian">Indian</option>
+                                    <option value="chinese">Chinese</option>
+                                    <option value="mediterranean">Mediterranean</option>
+                                    <option value="american">American</option>
+                                    <option value="thai">Thai</option>
+                                    <option value="japanese">Japanese</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label for="difficulty">Difficulty Level:</label>
+                                <select id="difficulty" class="form-select">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-generate">
+                        <i class="fas fa-magic"></i> Generate Recipe
+                    </button>
+                </form>
+            </div>
+
+            <div id="recipeResult" class="recipe-result hidden">
+                <div class="result-header">
+                    <h2><i class="fas fa-utensils"></i> Your Generated Recipe</h2>
+                    <button id="newRecipe" class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> Generate Another
+                    </button>
+                </div>
+                <div id="recipeContent" class="recipe-content"></div>
+            </div>
+
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Creating your perfect recipe...</p>
+            </div>
+        </main>
+
+        <div id="tipsModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Cooking Tips</h3>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                <div id="tipsContent" class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html> 
